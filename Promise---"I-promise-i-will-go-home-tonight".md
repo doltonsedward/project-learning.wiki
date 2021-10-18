@@ -7,7 +7,7 @@ Promise merupakan topik yang cukup luas, jadi saya mungkin tidak akan membahas n
 Berikut yang akan saya bahas ke dalam topik promise ini
 * Apa itu promise?
 * Callback vs Promise
-* Let's create a Promise
+* Membuat Promise
 * `then` and `catch`
 
 langsung saja tanpa berlama-lama.
