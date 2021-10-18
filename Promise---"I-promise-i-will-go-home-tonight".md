@@ -1,3 +1,5 @@
+Dari judul diatas kita secara sengaja berjanji akan melakukan sesuatu, disaat janji itu dibuat disitulah proses `pending` terjadi. Orang yang kita janjikan menunggu respon dari kita apakah berhasil dilakukan (`resolved`) atau gagal dilakukan (`rejected`).
+
 Promise adalah salah satu cara kita melakukan operasi asynchronous di dalam Javascript. Banyak yang kesulitan dalam memahami cara kerja promise, Jadi pada artikel ini saya akan mencoba menjelaskannya dengan sesederhana mungkin
 
 Promise merupakan topik yang cukup luas, jadi saya mungkin tidak akan membahas nya dengan begitu detail di artikel ini. Yang perlu kalian ketahui dan memang menjadi dasar dari yang diperlukan dalam promise yang akan saya bahas
@@ -33,3 +35,5 @@ Beberapa hal penting perbedaan callback dan promise adalah :
 * Callback di kirim melalui parameter, sedangkan promise mengembalikan object
 * Callback digunakan untuk menghandle succes dan failure,sedangkan promise tidak
 * Callback dapat digunakan untuk beberapa event sekaligus, sedangkan promise hanya untuk satu event
+
+
