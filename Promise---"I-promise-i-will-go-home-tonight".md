@@ -47,7 +47,7 @@ Beberapa hal penting perbedaan _callback_ dan _promise_ adalah :
 Untuk membuat promise cukup dengan memanggil constructor nya
 
 ```javascript
-const goHome = new Promise()
+const promise = new Promise()
 console.log(value => console.log(value))
 ```
 
@@ -95,4 +95,6 @@ const goHome = (isTrue) => {
 ```
 
 <br>
+
+Lalu kita panggil ke konsol respon dari janji yang dibuat
 
