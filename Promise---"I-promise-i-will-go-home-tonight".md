@@ -35,7 +35,7 @@ Promise umumnya digunakan sebagai alternative callback. Salah satu tantangan di 
 
 Problemnya adalah kode akan sulit dibaca dan akan sulit juga untuk melakukan debugging atau mencari permasalahan dalam kode. 
 Disaat seperti ini maka promise menjadi solusi.
-Sebelum mendalami promise sebaiknya pahamilah terlebih dahulu konsep callback. Promise bukanlah pengganti callback, Karena promise akan selalu berjalan secara asynchronous sedangkan callback bisa digunakan untuk synchronous maupun asynchronous. Benefit utama dari promise adalah membuat code lebih `readable` dan manajemen error (debugging) yang lebih baik.
+Sebelum mendalami promise sebaiknya pahamilah terlebih dahulu konsep <a href="https://www.w3schools.com/js/js_callback.asp">Callback</a>. Promise bukanlah pengganti callback, Karena promise akan selalu berjalan secara asynchronous sedangkan callback bisa digunakan untuk synchronous maupun asynchronous. Benefit utama dari promise adalah membuat code lebih `readable` dan manajemen error (debugging) yang lebih baik.
 Beberapa hal penting perbedaan _callback_ dan _promise_ adalah :
 * Callback adalah function sedangkan promise adalah object.
 * Callback di kirim melalui parameter, sedangkan promise mengembalikan object
@@ -51,7 +51,7 @@ const promise = new Promise()
 console.log(value => console.log(value))
 ```
 
-Kode di atas akan menghasilkan _{ `<pending>` }_, sesuai dengan yang kita bahas di atas tadi. 
+Kode di atas akan menghasilkan _{ `<pending>` }_, sesuai dengan yang kita bahas di <a href="#what-is-promise">atas</a> tadi. 
 Pending terjadi karena kode nya sudah berjalan dan menunggu jawaban apakah `fulfilled` atau `rejected`
 
 <br><br>
