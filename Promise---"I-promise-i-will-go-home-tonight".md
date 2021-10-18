@@ -5,6 +5,7 @@ Promise merupakan topik yang cukup luas, jadi saya mungkin tidak akan membahas n
 Berikut yang akan saya bahas ke dalam topik promise ini
 * Apa itu promise?
 * Callback vs Promise
+* Let's create a Promise
 * `then` and `catch`
 
 langsung saja tanpa berlama-lama.
@@ -20,13 +21,15 @@ Sangatlah penting untuk memahami 3 keadaan utama saat menggunakan Promise
 ## Callback vs Promise
 Promise umumnya digunakan sebagai alternative callback. Salah satu tantangan di callback adalah callback hell. Disebut neraka ketika ada callback didalam callback didalam callback lagi dan di dalam callback lagi. 
 
-<img src="./assets/img/callback-hell.png">
+<br>
+<p align="center"><img src="https://i.ibb.co/qk18WyJ/callback-hell.png" alt="callback-hell" border="0"></p>
+<br>
 
-
-Problemnya adalah kode sulit dibaca dan penanganan error nya juga menjadi sulit. Disaat seperti ini maka promise menjadi solusi.
-Sebelum mendalami promise sebaiknya pahamilah terlebih dahulu konsep callback. Promise bukan untuk menggantikan callback, karena promise akan selalu berjalan asynchronous sedangkan callback bisa digunakan untuk synchronous maupun asynchronous. Benefit utama dari promise adalah membuat code lebih readable dan manajemen error yang lebih baik.
+Problemnya adalah kode akan sulit dibaca dan akan sulit juga untuk melakukan debugging atau mencari permasalahan dalam kode. 
+Disaat seperti ini maka promise menjadi solusi.
+Sebelum mendalami promise sebaiknya pahamilah terlebih dahulu konsep callback. Promise bukanlah pengganti callback, Karena promise akan selalu berjalan secara asynchronous sedangkan callback bisa digunakan untuk synchronous maupun asynchronous. Benefit utama dari promise adalah membuat code lebih `readable` dan manajemen error (debugging) yang lebih baik.
 Beberapa hal penting perbedaan callback dan promise adalah :
-Callback adalah function sedangkan promise adalah object.
-Callback di kirim melalui parameter, sedangkan promise mengembalikan object
-Callback digunakan untuk menghandle succes dan failure,sedangkan promise tidak
-Callback dapat digunakan untuk beberapa event sekaligus, sedangkan promise hanya untuk satu event
+* Callback adalah function sedangkan promise adalah object.
+* Callback di kirim melalui parameter, sedangkan promise mengembalikan object
+* Callback digunakan untuk menghandle succes dan failure,sedangkan promise tidak
+* Callback dapat digunakan untuk beberapa event sekaligus, sedangkan promise hanya untuk satu event
