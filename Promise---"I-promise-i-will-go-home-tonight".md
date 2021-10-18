@@ -54,24 +54,30 @@ console.log(value => console.log(value))
 Kode di atas akan menghasilkan _{ `<pending>` }_, sesuai dengan yang kita bahas di atas tadi. 
 Pending terjadi karena kode nya sudah berjalan dan menunggu jawaban apakah `fulfilled` atau `rejected`
 
-<br>
-<br>
+<br><br>
 
 > ## Notes
 > Kalian akan sering melihat kode yang saya buat kedalam bahasa inggris. Kenapa demikian? ini hanya pembiasaan diri saja agar kode mudah di baca semua orang dan sangat di sarankan menulis code kalian ke dalam bahasa inggris. 
 
 > Ada waktu tertentu kapan kita menggunakan bahasa kita sendiri untuk client (yang menggunakan proyek kita) yang kita harapkan satu negara dengan kita
 
-<br>
+<br><br>
 
 Lalu bagaimana mengatur state _fulfilled_ dan _rejected_ ?
 Untuk state ini gunakan salah satu listener, resolve() atau reject()
 
 ```javascript
-const goHome = new Promise((resolve, reject) => {
+const promise = new Promise((resolve, reject) => {
     // resolve('Succeed')
     // reject('Promise canceled')
 })
+```
+
+Untuk menggunakan promise diatas gunakan method _then_ dan _catch_
+```javascript
+promise
+    .then(result => console.log(result)
+    .catch(error => console.log(error)
 ```
 
 Mari kita mulai dengan contoh sederhana, 
