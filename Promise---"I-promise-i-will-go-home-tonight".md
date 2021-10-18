@@ -44,6 +44,36 @@ Beberapa hal penting perbedaan _callback_ dan _promise_ adalah :
 
 <br>
 <h2>Membuat Promise</h2>
+Untuk membuat promise cukup dengan memanggil constructor nya
+
+```javascript
+const goHome = new Promise()
+console.log(value => console.log(value))
+```
+
+Kode di atas akan menghasilkan _{ `<pending>` }_, sesuai dengan yang kita bahas di atas tadi. 
+Pending terjadi karena kode nya sudah berjalan dan menunggu jawaban apakah `fulfilled` atau `rejected`
+
+<br>
+<br>
+
+> ## Notes
+> Kalian akan sering melihat kode yang saya buat kedalam bahasa inggris. Kenapa demikian? ini hanya pembiasaan diri saja agar kode mudah di baca semua orang dan sangat di sarankan menulis code kalian ke dalam bahasa inggris. 
+
+> Ada waktu tertentu kapan kita menggunakan bahasa kita sendiri untuk client (yang menggunakan proyek kita) yang kita harapkan satu negara dengan kita
+
+<br>
+
+Lalu bagaimana mengatur state _fulfilled_ dan _rejected_ ?
+Untuk state ini gunakan salah satu listener, resolve() atau reject()
+
+```javascript
+const goHome = new Promise((resolve, reject) => {
+    // resolve('Succeed')
+    // reject('Promise canceled')
+})
+```
+
 Mari kita mulai dengan contoh sederhana, 
 
 ```javascript
@@ -52,18 +82,11 @@ const goHome = (isTrue) => {
     if (isTrue) {
       resolve("Look, I'm at home right now");
     } else {
-      reject(new Error("There are obstacles during the trip"));
+      reject("There are obstacles during the trip");
     }
   })
 }
 ```
-
-<br>
-
-> ## Notes
-> Kalian akan sering melihat kode yang saya buat kedalam bahasa inggris. Kenapa demikian? ini hanya pembiasaan diri saja agar kode mudah di baca semua orang dan sangat di sarankan menulis code kalian ke dalam bahasa inggris. 
-
-> Ada waktu tertentu kapan kita menggunakan bahasa kita sendiri untuk client (yang menggunakan proyek kita) yang kita harapkan satu negara dengan kita
 
 <br>
 
