@@ -21,9 +21,9 @@ langsung saja tanpa berlama-lama.
 Promise adalah fitur terbaru dari ES6. Jika kamu pernah menggunakan `.then` maka kamu sudah pernah menggunakan Promise yang mungkin secara tidak langsung. Promise adalah objek yang mengembalikan beberapa jenis nilai yang akan tiba di titik mana pun di masa mendatang. Selama proses, Promise akan mulai dalam `pending` state, yang memberi tahu kita bahwa itu belum selesai dan pada akhirnya akan mengembalikan nilai. Nilai yang dikembalikan ini dapat berada dalam state `resolved` (berhasil) atau state `rejected` (gagal), setelah digunakan.
 
 Sangatlah penting untuk memahami 3 keadaan utama saat menggunakan Promise
-* Pending: Promise masih melakukan tugasnya dan kita belum tau jenis tanggapannya berupa apa, entah itu berhasil dilakukan atau gagal. Kita cukup tau bahwa kita sedang di janjikan nilai
-* Fulfilled: Nilai yang dijanjikan telah berhasil di kirim
-* Rejected: Nilai yang dijanjikan gagal di kirim dan kita menerima penjelasan kenapa bisa gagal
+* _**Pending**_: Promise masih melakukan tugasnya dan kita belum tau jenis tanggapannya berupa apa, entah itu berhasil dilakukan atau gagal. Kita cukup tau bahwa kita sedang di janjikan nilai
+* _**Fulfilled**_: Nilai yang dijanjikan telah berhasil di kirim
+* _**Rejected**_: Nilai yang dijanjikan gagal di kirim dan kita menerima penjelasan kenapa bisa gagal
 
 <br>
 <h2 id="callback-vs-promise">Callback vs Promise</h2>
