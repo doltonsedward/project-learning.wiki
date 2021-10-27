@@ -10,7 +10,6 @@ Berikut yang akan saya bahas ke dalam topik promise ini
 * <a href="#what-is-promise">Apa itu promise?</a>
 * <a href="#callback-vs-promise">Callback vs Promise</a>
 * <a href="#make-promise">Membuat Promise</a>
-* `then` and `catch`
 * <a href="#guessing-game">Guessing Game</a>
 
 langsung saja tanpa berlama-lama.
