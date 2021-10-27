@@ -95,10 +95,9 @@ const goHome = (isTrue) => {
 }
 ```
 
-<br>
+<br><br>
 
 Lalu kita panggil ke konsol respon dari Promise yang sudah dibuat
-
 ```javascript
 goHome(true)
     .then(console.log) // shorthand dari .then(results => console.log(results))
@@ -109,15 +108,116 @@ goHome(true)
 
 Output di atas akan menghasilkan nilai dari fungsi `resolve` yang kita buat karena terjadi pengecekan jika argumen dari goHome itu true maka jalankan fungsi `resolve`, tapi sebaliknya jika argumen dari goHome nya adalah false maka akan jalankan fungsi `reject`
 
-Oke, saya anggap ini sudah lumayan menjelaskan maksud promise. Mari kita coba study case yang sedikit berbobot
+Oke, saya anggap ini sudah sedikit menjelaskan maksud Promise. Untuk memperdalam pengetahuan tentang Promise, kita akan mencoba membuat suatu program dan tentu nya akan menggunakan constructor Promise 
+
+<br><br>
 
 <h2 id="guessing-game">Guessing Game</h2>
 Dalam study case ini kita akan mencoba membuat program permainan tebak-tebak an. Dimana ada dua yang terlibat yaitu kita dan komputer. 
 
 Kita akan menebak angka jika nilai nya sama dengan tebakan komputer maka kita akan mendapatkan 2 point, jika hampir sama akan mendapatkan 1 point, tapi jika tebakan nya jauh dari angka komputer maka tidak akan mendapat point 
 
-Oke, konsepnya sudah jelas. Sekarang kita coba buat list untuk proses nya
-1. Fungsi untuk input angka
-    * Cek apakah input user dan nilai random dari komputer itu sama, jika iya berikan point 2
-    * Cek apakah input user hampir mendekati nilai random dari komputer, jika iya berikan point 1
-    * Jika kedua diatas tidak ada yang sesuai, maka berikan point 0
+Oke, konsepnya sudah jelas. Sekarang kita coba buat code untuk membuat program nya
+
+<br><br>
+
+Pertama kita membuat fungsi yang akan berisi logic dalam pengelolaan angka input dari user dan angka acak dari komputer
+```javascript
+const enterNumber = () => { }
+```
+
+<br><br>
+
+Di dalam fungsi nya, kita kembalikan constructor Promise. Pada saat ini status nya adalah pending karena belum mengembalikan apa pun
+```javascript
+const enterNumber = () => {
+    return new Promise((resolve, reject) => {
+        
+    })
+}
+```
+
+<br><br>
+
+Hal pertama yang kita perlu lakukan adalah membuat variabel untuk menyimpan angka dari input user dan angka acak untuk komputer. Dan pastikan juga angka untuk komputer tidak lebih dari 6
+```javascript
+const enterNumber = () => {
+    return new Promise((resolve, reject) => {
+        // untuk mendapatkan angka dari user
+        const userNumber = Number(prompt('Enter a number (1-6): '))
+        // untuk mendapatkan angka random dari 1 sampai 6
+        const randomNumber = Math.floor(Math.random() * 6 + 1)
+    })
+}
+
+```
+
+<br><br>
+
+Tadi kita menyimpan angka input dari user ke variabel userNumber, sekarang userNumber bisa saja berisi NaN jika input nya berupa string. Kita akan cegah dengan meminta user memberi input berupa angka dan jalankan `reject` dengan error tapi jika input dari user berisi angka maka jalankan `resolve`
+```javascript
+const enterNumber = () => {
+    return new Promise((resolve, reject) => {
+        const userNumber = Number(prompt('Enter a number (1-6): '))
+        const randomNumber = Math.floor(Math.random() * 6 + 1)
+
+        // validasi untuk cek apakah input user bukan angka
+        if (!isNaN(userNumber)) {
+            // code resolve here
+        } else reject(new Error('Please input a number'))
+    })
+}
+```
+
+<br><br>
+
+Hal selanjutnya yang ingin kita lakukan adalah memeriksa apakah `userNumber` sama dengan `randomNumber`, jika sama, kita akan memberi user 2 poin dan kita dapat menjalankan fungsi resolve dengan mengirimkan objek berupa { poin: 2, userNumber, randomNumber }. Perlu diperhatikan di sini kita ingin mengetahui nilai input dari user dan angka acak dari komputer, maka dari itu kita ikutkan ke dalam objek.
+```javascript
+const enterNumber = () => {
+    return new Promise((resolve, reject) => {
+        const userNumber = Number(prompt('Enter a number (1-6): '))
+        const randomNumber = Math.floor(Math.random() * 6 + 1)
+
+        if (!isNaN(userNumber) && userNumber < 7) { // pastikan nilai input kurang dari 7
+            if (userNumber === randomNumber) {
+                // jika input user sama dengan angka dari komputer maka akan mengembalikan point 2
+                resolve({
+                    points: 2,
+                    userNumber,
+                    randomNumber
+                })
+            } else if (userNumber === randomNumber+1 || userNumber === randomNumber-1) {
+                // jika input user berbeda 1 angka dari komputer maka akan mengembalikan point 1
+                resolve({
+                    points: 1,
+                    userNumber,
+                    randomNumber
+                })
+            } else {
+                // jika input user berbeda dari komputer maka akan mengembalikan point 0
+                resolve({
+                    points: 0,
+                    userNumber,
+                    randomNumber
+                })
+            }
+        } else reject(new Error('Please input a number'))
+    })
+}
+```
+
+<br><br>
+
+Oke, sekarang mari kita coba buatkan fungsi baru untuk menanyakan ke user apakah dia ingin lanjut atau tidak
+```javascript
+const continueGame = () => 
+    new Promise(resolve => confirm('Continue playing') ? resolve(true) : resolve(false))
+```
+
+<br>
+> ### Notes
+> Perhatikan kode kita diatas, kita menggunakan Promise tapi tidak mengembalikan `reject`. Tenang saja itu tidak akan menjadi masalah
+
+<br><br>
+
+Tentu nya kita perlu satu fungsi handler untuk membuat kedua nya berjalan
