@@ -96,7 +96,7 @@ const goHome = (isTrue) => {
 
 <br>
 
-Lalu kita panggil ke konsol respon dari janji yang sudah dibuat
+Lalu kita panggil ke konsol respon dari Promise yang sudah dibuat
 
 ```javascript
 goHome(true)
@@ -106,5 +106,13 @@ goHome(true)
 // output: Look, I'm at home right now
 ```
 
-Output di atas akan menghasilkan nilai dari fungsi `resolve` yang kita buat karena terjadi pengecekan jika argumen dari goHome itu true maka jalankan fungsi `resolve`
+Output di atas akan menghasilkan nilai dari fungsi `resolve` yang kita buat karena terjadi pengecekan jika argumen dari goHome itu true maka jalankan fungsi `resolve`, tapi sebaliknya jika argumen dari goHome nya adalah false maka akan jalankan fungsi `reject`
 
+Oke, saya anggap ini sudah lumayan menjelaskan maksud promise. Mari kita coba study case yang sedikit berbobot
+
+## Guessing Game
+Dalam study case ini kita akan membuat program permainan tebak-tebak an. Dimana ada dua yang terlibat yaitu kita dan komputer. 
+
+Kita akan menebak angka jika nilai nya sama dengan tebakan komputer maka kita akan mendapatkan 2 point, jika hampir sama akan mendapatkan 1 point, tapi jika tebakan nya jauh dari angka komputer maka tidak akan mendapat point 
+
+Oke, konsepnya sudah jelas. Sekarang kita coba buat list untuk proses nya
