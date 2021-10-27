@@ -11,6 +11,7 @@ Berikut yang akan saya bahas ke dalam topik promise ini
 * <a href="#callback-vs-promise">Callback vs Promise</a>
 * <a href="#make-promise">Membuat Promise</a>
 * `then` and `catch`
+* <a href="#guessing-game">Guessing Game</a>
 
 langsung saja tanpa berlama-lama.
 
@@ -110,9 +111,13 @@ Output di atas akan menghasilkan nilai dari fungsi `resolve` yang kita buat kare
 
 Oke, saya anggap ini sudah lumayan menjelaskan maksud promise. Mari kita coba study case yang sedikit berbobot
 
-## Guessing Game
-Dalam study case ini kita akan membuat program permainan tebak-tebak an. Dimana ada dua yang terlibat yaitu kita dan komputer. 
+<h2 id="guessing-game">Guessing Game</h2>
+Dalam study case ini kita akan mencoba membuat program permainan tebak-tebak an. Dimana ada dua yang terlibat yaitu kita dan komputer. 
 
 Kita akan menebak angka jika nilai nya sama dengan tebakan komputer maka kita akan mendapatkan 2 point, jika hampir sama akan mendapatkan 1 point, tapi jika tebakan nya jauh dari angka komputer maka tidak akan mendapat point 
 
 Oke, konsepnya sudah jelas. Sekarang kita coba buat list untuk proses nya
+1. Fungsi untuk input angka
+    * Cek apakah input user dan nilai random dari komputer itu sama, jika iya berikan point 2
+    * Cek apakah input user hampir mendekati nilai random dari komputer, jika iya berikan point 1
+    * Jika kedua diatas tidak ada yang sesuai, maka berikan point 0
