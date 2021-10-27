@@ -211,13 +211,92 @@ const enterNumber = () => {
 Oke, sekarang mari kita coba buatkan fungsi baru untuk menanyakan ke user apakah dia ingin lanjut atau tidak
 ```javascript
 const continueGame = () => 
-    new Promise(resolve => confirm('Continue playing') ? resolve(true) : resolve(false))
+    new Promise(resolve => confirm('Continue playing?') ? resolve(true) : resolve(false))
 ```
 
 <br>
+
 > ### Notes
 > Perhatikan kode kita diatas, kita menggunakan Promise tapi tidak mengembalikan `reject`. Tenang saja itu tidak akan menjadi masalah
 
 <br><br>
 
-Tentu nya kita perlu satu fungsi handler untuk membuat kedua nya berjalan
+Sekarang kita buat fungsi untuk menampung dan menjalankan semua nilai kembalian dari fungsi di atas 
+```javascript
+const handleGuess = () => {
+    let strResult = ''
+
+    enterNumber()
+        .then(result => {
+            const { point, userNumber, randomNumber } = result
+            if (point === 2) strResult += `Congratulation your guess is right you got 2 point`
+            else if (point === 1) strResult += `Congratulation your guess is almost right you got 1 point`
+            else strResult += `Wow, it's a shame you failed.`
+
+            strResult += '\n\n'
+            strResult += `Your number is ${userNumber}\n`
+            strResult += `Our number is ${randomNumber}\n`
+            strResult += `You got ${point}`
+            alert(strResult)
+
+            continueGame()
+                .then(isContinue => isContinue ? handleGuess() : alert(`Oke, thank you. good bye`))
+        })
+        .catch(alert)
+}
+
+handleGuess()
+```
+
+<br>
+
+Di atas kita membuat fungsi `handleGuess` yang akan mengembalikan Promise
+1. Jika Promise `resolved`, kita akan mengembalikan alert yang berisi pesan. bahkan kita akan menanyakan ulang apakah user ingin lanjut dengan fungsi `continueGame`
+2. Jika Promise `rejected`, kita akan mengembalikan alert
+
+<br>
+
+Program kita sudah selesai. Sekarang apa? 
+Dari kode diatas kita bisa lihat bagaimana sulitnya untuk dibaca. Seperti nya akan lebih baik jika kita refactor dengan menggunakan syntax `async/await`
+```javascript
+const handleGuess = async () => {
+    let strResult = ''
+    try {
+        const result = await enterNumber()
+        
+        const { point, userNumber, randomNumber } = result
+        if (point === 2) strResult += `Congratulation your guess is right you got 2 point`
+        else if (point === 1) strResult += `Congratulation your guess is almost right you got 1 point`
+        else strResult += `Wow, it's a shame you failed.`
+    
+        strResult += '\n\n'
+        strResult += `Your number is ${userNumber}\n`
+        strResult += `Our number is ${randomNumber}\n`
+        strResult += `You got ${point}`
+        alert(strResult)
+    
+        const isContinue = await continueGame()
+        
+        isContinue ? handleGuess() : alert(`Oke, thank you. good bye`)
+    } catch (error) {
+        alert(error)
+    }
+}
+```
+
+Seperti yang kamu lihat, kita membuat fungsi nya sekarang secara `asynchronous`, dengan menaruh syntax `async` pada fungsi handleGuess sebelum kurung kurawal.
+1. Daripada menggunakan metode `then`, kita bisa mendapatkan hasil dari Promise dengan `await`
+2. Daripada menggunakan metode `catch`, kita menggunakan syntax `try catch`
+
+"Bukannya kode dengan metode then lebih sedikit ya?", Benar sekali jika kalian berpikir seperti itu. Tapi bayangkan jika program kalian harus mengandalkan argument yang berupa `callback` dari `then`, bakal terjadi callback hell lagi.
+
+Alasan kenapa kita menggunakan async/await agar bisa menyimpan hasil dari `resolve` pada Promise sebelumnya ke dalam variabel dari pada harus nested pada metode `then`.
+
+<br>
+
+> ### Notes
+> Kita tidak sedang membandingkan method `then` dengan syntax `async/await`, tapi hanya memberikan contoh cara penggunaan nya. `async/await` bukanlah yang terbaik menurut saya, semua nya bisa di gunakan. Hanya gunakan dengan bijak dan ketahui kapan perlu memakai `then` kapan memakai `async/await`
+
+<br><br>
+
+Panjang juga ya artikel nya. Mungkin kalian sempat bertanya tanya apa itu callback, apa itu asynchronous. Di artikel lain kita akan mencoba membahas kedua nya
