@@ -284,10 +284,10 @@ const handleGuess = async () => {
 ```
 
 Seperti yang kamu lihat, kita membuat fungsi nya sekarang secara `asynchronous`, dengan menaruh syntax `async` pada fungsi handleGuess sebelum kurung kurawal.
-1. Daripada menggunakan metode `then`, kita bisa mendapatkan hasil dari Promise dengan `await`
-2. Daripada menggunakan metode `catch`, kita menggunakan syntax `try catch`
+1. Daripada menggunakan method `then`, kita bisa mendapatkan hasil dari Promise dengan `await`
+2. Daripada menggunakan method `catch`, kita menggunakan syntax `try catch`
 
-"Bukannya kode dengan metode then lebih sedikit ya?", Benar sekali jika kalian berpikir seperti itu. Tapi bayangkan jika program kalian harus mengandalkan argument yang berupa `callback` dari `then`, bakal terjadi callback hell lagi.
+"Bukannya kode dengan method then lebih sedikit ya?", Benar sekali jika kalian berpikir seperti itu. Tapi bayangkan jika program kalian harus mengandalkan argument yang berupa `callback` dari `then`, bakal terjadi callback hell lagi.
 
 Alasan kenapa kita menggunakan async/await agar bisa menyimpan hasil dari `resolve` pada Promise sebelumnya ke dalam variabel dari pada harus nested pada metode `then`.
 
