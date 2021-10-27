@@ -300,3 +300,7 @@ Alasan kenapa kita menggunakan async/await agar bisa menyimpan hasil dari `resol
 <br><br>
 
 Panjang juga ya artikel nya. Mungkin kalian sempat bertanya tanya apa itu callback, apa itu asynchronous. Di artikel lain kita akan mencoba membahas kedua nya
+
+<br>
+
+Jadi sekian saja dulu, terima kasih yang sudah membaca sampai habis. 
