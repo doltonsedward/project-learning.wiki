@@ -1,1 +1,0 @@
-<p align="center">Copyright 2021 <a href="https://github.com/doltonsedward">Doltons Edward</a></p>
