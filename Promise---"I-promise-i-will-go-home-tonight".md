@@ -302,4 +302,4 @@ Panjang juga ya artikel nya. Mungkin kalian sempat bertanya tanya apa itu callba
 
 <br>
 
-Jadi sekian saja dulu, terima kasih yang sudah membaca sampai habis. 
+Jadi sekian saja dulu, terima kasih yang sudah membaca sampai habis 😄. 
